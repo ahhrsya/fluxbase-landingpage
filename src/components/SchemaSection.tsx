@@ -1,6 +1,19 @@
 import { useState, useEffect } from 'react'
 
-const TABLES = [
+interface TableField {
+  name: string
+  type: string
+  pk?: boolean
+  fk?: boolean
+}
+
+interface Table {
+  name: string
+  color: string
+  fields: TableField[]
+}
+
+const TABLES: Table[] = [
   {
     name: 'users',
     color: '#6E56CF',
@@ -101,7 +114,7 @@ function TableCard({ table, active, onClick }: {
           {/* PK/FK indicator */}
           <div style={{ width: 12, display: 'flex', justifyContent: 'center' }}>
             {f.pk && <span style={{ fontSize: 8, color: '#F59E0B', opacity: 0.7 }}>PK</span>}
-            {(f as any).fk && <span style={{ fontSize: 8, color: '#6E56CF', opacity: 0.8 }}>FK</span>}
+            {f.fk && <span style={{ fontSize: 8, color: '#6E56CF', opacity: 0.8 }}>FK</span>}
           </div>
           <span style={{
             fontFamily: 'Geist Mono, monospace',
@@ -112,10 +125,10 @@ function TableCard({ table, active, onClick }: {
           <span style={{
             fontFamily: 'Geist Mono, monospace',
             fontSize: 9,
-            color: (f as any).fk ? '#6E56CF' : (TYPE_COLORS[f.type] ?? 'rgba(153,148,184,0.4)'),
+            color: f.fk ? '#6E56CF' : (TYPE_COLORS[f.type] ?? 'rgba(153,148,184,0.4)'),
             padding: '1px 5px',
             borderRadius: 3,
-            background: (f as any).fk ? 'rgba(110,86,207,0.1)' : `${TYPE_COLORS[f.type] ?? '#9994B8'}12`,
+            background: f.fk ? 'rgba(110,86,207,0.1)' : `${TYPE_COLORS[f.type] ?? '#9994B8'}12`,
           }}>{f.type}</span>
         </div>
       ))}

@@ -30,10 +30,13 @@ function PipelineCard({ played }: { played: boolean }) {
   const [step, setStep] = useState(-1)
 
   useEffect(() => {
-    if (!played) { setStep(-1); return }
+    if (!played) return
     const timings = [0, 400, 900, 1600, 2600]
     const timers = timings.map((t, i) => setTimeout(() => setStep(i), t))
-    return () => timers.forEach(clearTimeout)
+    return () => {
+      timers.forEach(clearTimeout)
+      setStep(-1)
+    }
   }, [played])
 
   return (

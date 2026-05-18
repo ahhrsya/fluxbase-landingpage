@@ -327,10 +327,13 @@ function DeployIllustration({ played }: { played: boolean }) {
   const [step, setStep] = useState(-1)
 
   useEffect(() => {
-    if (!played) { setStep(-1); return }
+    if (!played) return
     const delays = [500, 1000, 1500, 2200, 3100]
     const timers = delays.map((d, i) => window.setTimeout(() => setStep(i), d))
-    return () => timers.forEach(clearTimeout)
+    return () => {
+      timers.forEach(clearTimeout)
+      setStep(-1)
+    }
   }, [played])
 
   return (
