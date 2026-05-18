@@ -38,3 +38,4 @@ Brief/
 
 # Lock file (using bun.lock instead)
 package-lock.json
+.vercel

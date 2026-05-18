@@ -1,15 +1,16 @@
-import bitmap from '../assets/bitmap.png'
-
 export default function HeroSection() {
   return (
     <section
       className="relative overflow-hidden"
       style={{ height: '90vh', minHeight: 600, maxHeight: 900 }}
     >
-      {/* Bitmap background */}
-      <img
-        src={bitmap}
-        alt=""
+      {/* Video background */}
+      <video
+        src="/background.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
         aria-hidden
         style={{
           position: 'absolute',
